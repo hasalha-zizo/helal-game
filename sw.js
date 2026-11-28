@@ -1,9 +1,10 @@
-var CACHE = 'helal-v2';
+var CACHE = 'helal-v3';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './sw.js',
+  './three.min.js',
   './icon-180.png',
   './icon-192.png',
   './icon-512.png'
@@ -12,8 +13,6 @@ var ASSETS = [
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      // Precache every asset; if addAll fails, fall back to caching each file individually
-      // so one bad response never leaves the app with an empty cache.
       return c.addAll(ASSETS).catch(function () {
         return Promise.all(ASSETS.map(function (u) {
           return c.add(u).catch(function () {});
@@ -36,7 +35,6 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
 
-  // Page navigations: cache-first, network updates the cache, offline falls back to the cached app.
   if (req.mode === 'navigate') {
     e.respondWith(
       caches.match('./index.html').then(function (cached) {
@@ -54,7 +52,6 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // Everything else (icons, manifest): cache-first, then network with runtime caching.
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
