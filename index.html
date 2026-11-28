@@ -96,8 +96,8 @@
       <div class="hgroup">
         <div id="actChip" class="chip">الصبح</div>
         <div id="hearts" class="hearts"></div>
+        <div id="score" class="score">0</div>
       </div>
-      <div id="score" class="score">0</div>
     </div>
     <div id="bar"><div id="barFill"></div></div>
     <div id="combo"></div>
@@ -986,7 +986,7 @@ function startAct(i){
   P.feet=groundY; P.vy=0; P.onGround=true; P.slide=0; P.inv=0;
   G.spawnGap=P.h*2.2; G.pickGap=P.h*3.0;
   actChipEl.textContent=ACTS[i].chip;
-  overlay.classList.add('hide');
+  overlay.classList.add('hide'); overlay.style.display='none'; overlay.innerHTML='';
   hudEl.classList.add('on'); controlsEl.classList.add('on');
   muteBtn.classList.add('on');
   syncHUD();
@@ -1009,7 +1009,7 @@ function gameOver(){
   G.screen='over';
   if(G.score>G.best){ G.best=Math.round(G.score); try{localStorage.setItem('helal_best',String(G.best));}catch(e){} }
   hudEl.classList.remove('on'); controlsEl.classList.remove('on');
-  overlay.classList.remove('hide');
+  overlay.style.display='flex'; overlay.classList.remove('hide');
   overlay.innerHTML=
     '<div class="card">'+
       '<div class="eyebrow">خلصت القلوب</div>'+
@@ -1027,6 +1027,7 @@ function gameOver(){
 }
 
 function showWin(){
+  overlay.style.display='flex';
   G.screen='win';
   hudEl.classList.remove('on'); controlsEl.classList.remove('on');
   overlay.classList.remove('hide');
@@ -1060,6 +1061,7 @@ function rankFor(s){
 }
 
 function showTitle(){
+  overlay.style.display='flex';
   G.screen='title'; G.hearts=3; G.score=0; G.combo=0; G.maxCombo=0; G.progress=0;
   obstacles=[]; pickups=[]; parts=[]; pops=[];
   P.feet=groundY; P.onGround=true; P.slide=0; P.vy=0;
@@ -1080,6 +1082,7 @@ function showTitle(){
 }
 
 function showStory(i){
+  overlay.style.display='flex';
   G.screen='story';
   hudEl.classList.remove('on'); controlsEl.classList.remove('on');
   overlay.classList.remove('hide');
